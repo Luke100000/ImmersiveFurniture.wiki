@@ -57,8 +57,21 @@ The bounding box should rest on top of the surface. You can use several anchors 
 
 Sprites are hacky and should be used as a last resort!
 Modded textures need the source mod installed, and effects are much more restrictive.
-
 But animations and liquids work.
+
+## States
+
+Furniture may have a second state, toggled by redstone signal or optional by right-clicking (1). The state may also toggle the light (2). Use the state toggle on the right (3) to preview the alternative state.
+
+<img width="922" height="648" alt="image" src="https://github.com/user-attachments/assets/8a5647af-05d6-4998-8225-01dd1598e70d" />
+
+When selecting an element, you can set on what states it will be visible on the bottom tool bar (1).
+
+<img width="922" height="646" alt="image" src="https://github.com/user-attachments/assets/decb3a73-9020-46e6-8cdd-5585a7ae1c76" />
+
+Elements not visible in the current state also do not have collision, particle effects, sounds, etc.
+Sounds played "on interact" also trigger when switching to that state.
+
 
 # Online Library
 
@@ -66,10 +79,6 @@ Furniture can be shared with the world.
 Report low-quality uploads or inappropriate "furniture".
 
 Keep in mind that modded particles, sounds, and sprites will not be displayed if the source mod is missing.
-
-# Resource-packs
-
-Work-in-progress, but adding furniture via offline resource packs is planned.
 
 # Contact
 
