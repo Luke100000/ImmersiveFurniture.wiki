@@ -1,14 +1,13 @@
-# Intended usage
+# What is this mod for?
 
-Immersive furniture provides a way to quickly assemble custom furniture and optionally share them with the world.
+Immersive Furniture lets you build your own furniture in-game and share it with other players if you want.
 
-It is not designed for:
+It's not meant for:
 
-* Voxel-art, use Chisels & Bits and co for this.
-* high-res textures. The simplification to 16x only makes things much easier.
-* basic blocks, like stair variations of oak logs. Sure, it works, but there are more
-  suitable mods for this :)
-* huge furniture, try to stay within 2x2x2 blocks.
+* Voxel art. Chisels & Bits and similar mods handle that better.
+* High-res textures. Everything uses 16x, which keeps things simple.
+* Basic blocks, like stair versions of oak logs. It works, but other mods do this better :)
+* Huge furniture. Try to stay within 2x2x2 blocks.
 
 # Editor
 
@@ -16,70 +15,102 @@ The editor allows you to create your own furniture in-game!
 
 ## Controls
 
-* Left-click to move elements on the face axis.
-* Right-click to resize
-* Hold shift while resizing to resize in both directions
-* Hold control to move at a smaller step size
-* Holt alt to snap to the closest axis
-* Ctrl + Y/Z to undo
-* Ctrl + C/X/V to copy, cut, and paste
+**Camera**
+
+| Action      | Control                       |
+|-------------|-------------------------------|
+| Rotate view | Drag on empty space           |
+| Zoom        | Scroll wheel                  |
+
+**Selecting**
+
+| Action                                 | Control                                  |
+|----------------------------------------|------------------------------------------|
+| Select an element                      | Click it                                 |
+| Add to or remove from the selection    | Shift + click                            |
+| Pick an element hidden behind another  | Shift + scroll while hovering            |
+| Select all                             | Ctrl + A                                 |
+
+**Moving and resizing**
+
+| Action                                 | Control                                  |
+|----------------------------------------|------------------------------------------|
+| Move along the face's axis             | Left-click and drag                      |
+| Resize                                 | Right-click and drag                     |
+| Resize in both directions              | Hold Shift while resizing                |
+| Move in smaller steps                  | Hold Ctrl while moving                   |
+| Snap to the closest axis               | Hold Alt while dragging                  |
+
+**Editing**
+
+| Action                                 | Control                                  |
+|----------------------------------------|------------------------------------------|
+| Undo                                   | Ctrl + Z (or Ctrl + Y)                   |
+| Copy / Cut / Paste                     | Ctrl + C / X / V                         |
+| Duplicate                              | Ctrl + D                                 |
+| Paste material and color only          | Ctrl + M (after copying an element)      |
+| Delete                                 | Delete                                   |
+
+The **Model** tab also has buttons to rotate the selection and to flip it along the X, Y or Z axis. The flip buttons
+only show up if your game window is tall enough.
 
 ## Element types
 
-Change the element type in the "model" tab.
+You can change an element's type in the **Model** tab.
 
 ### Elements
 
-Elements are the main building blocks of furniture. They dynamically adjust the texture based on size, support modded
-textures (even if the mod is not installed!) render fancy shadows and support many transformations and effects.
+Elements are the main building blocks. Their texture adjusts to their size, and they can use textures from other mods,
+even when that mod isn't installed. They also cast shadows and support many transformations and effects.
 
-### Particle Emitter
+### Particle emitter
 
-Spawns particles within the bounding box.
-Modded particles can be used but will not spawn if the source mod isn't installed.
+Spawns particles inside its bounding box.
 
-Velocity speeds up particles towards the upwards direction, and random velocity in every direction.
-Not all particles support velocity.
+* **Directional velocity** pushes particles upwards.
+* **Random velocity** pushes them in random directions.
 
-Some particles may not render correctly, skip them.
+Not every particle supports velocity, and some don't render correctly. Skip those.
+Particles from other mods only appear if that mod is installed.
 
 ### Sound emitter
 
-Randomly emits sound and optionally on right-click.
-Again, modded sounds will only work if the source mod is installed.
+Plays a sound at random intervals, or when you right-click the furniture.
+Sounds from other mods only play if that mod is installed.
 
-### Play pose
+### Player pose
 
-Use player pose anchors to define where the player sits or lies at.
-The bounding box should rest on top of the surface. You can use several anchors for e.g.: longer benches.
+Marks where a player sits or lies down. Place the bounding box so it rests on top of the surface.
+You can add several of them, for example to make a longer bench.
 
 ### Sprites
 
-Sprites are hacky and should be used as a last resort!
-Modded textures need the source mod installed, and effects are much more restrictive.
-But animations and liquids work.
+Sprites are hacky, so use them only as a last resort.
+Textures from other mods need that mod installed, and fewer effects are available.
+Animated textures and liquids do work, though.
 
 ## States
 
-Furniture may have a second state, toggled by redstone signal or optional by right-clicking (1). The state may also toggle the light (2). Use the state toggle on the right (3) to preview the alternative state.
+Furniture can have a second state. A redstone signal switches between the two, and you can optionally allow
+right-clicking to do the same (1). The state can also turn the light on and off (2). Use the toggle on the right (3) to
+preview the other state.
 
-<img width="922" height="648" alt="image" src="https://github.com/user-attachments/assets/8a5647af-05d6-4998-8225-01dd1598e70d" />
+<img width="922" height="648" alt="State settings" src="https://github.com/user-attachments/assets/8a5647af-05d6-4998-8225-01dd1598e70d" />
 
-When selecting an element, you can set on what states it will be visible on the bottom tool bar (1).
+With an element selected, use the bottom toolbar (1) to choose which states it appears in.
 
-<img width="922" height="646" alt="image" src="https://github.com/user-attachments/assets/decb3a73-9020-46e6-8cdd-5585a7ae1c76" />
+<img width="922" height="646" alt="Element state visibility" src="https://github.com/user-attachments/assets/decb3a73-9020-46e6-8cdd-5585a7ae1c76" />
 
-Elements not visible in the current state also do not have collision, particle effects, sounds, etc.
-Sounds played "on interact" also trigger when switching to that state.
+An element that's hidden in the current state also has no collision, particles, sounds, and so on.
+Sounds set to play "on interact" also play when the furniture switches into that state.
 
+# Online library
 
-# Online Library
+You can upload your furniture for other players to download.
+Please report low-quality uploads or inappropriate "furniture".
 
-Furniture can be shared with the world.
-Report low-quality uploads or inappropriate "furniture".
-
-Keep in mind that modded particles, sounds, and sprites will not be displayed if the source mod is missing.
+Keep in mind that particles, sounds and sprites from other mods won't show up for players who don't have those mods.
 
 # Contact
 
-Reach me at `conczin@gmail.com` or at Discord `conczin` for important inquiries.
+For important matters, reach me at `conczin@gmail.com` or on Discord as `conczin`.
